@@ -1,5 +1,5 @@
 Package: hydroSWAT
-Version: 0.1.0
+Version: 0.1.1
 Type: Package
 Title: Multiobjective Calibration and Workflow Tools for SWAT
 Description: Provides tools for the multi-objective 
