@@ -94,7 +94,7 @@ pcp2swat_editor(grid, subs1, "2010-01-01", output_dir = tempdir())
   |                                                                            
   |======================================================================| 100%
 #> Writing SWAT precipitation input files...
-#> Output files written to: /tmp/RtmpNAiNTx/pcp_swat
+#> Output files written to: /tmp/RtmpNc2kyL/pcp_swat
 # }
 
 if (FALSE) { # \dontrun{
