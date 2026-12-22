@@ -920,11 +920,21 @@ restore_swat_input_files <- function(change_output) {
          ". Ensure all required files are present.")
   }
 
-  file.copy(
+  copied <- file.copy(
     from = file.path(backup_path, files),
     to = getwd(),
     overwrite = TRUE,
     copy.mode = TRUE
   )
+
+  # A restore that silently half-succeeds leaves the project disagreeing with
+  # its own inputs, and every later evaluation inherits that.
+  if (length(copied) != length(files) || !all(copied)) {
+    stop("Restoring from 'Backup' failed for: ",
+         paste(files[!copied], collapse = ", "),
+         ". The project no longer matches its inputs.", call. = FALSE)
+  }
+
+  invisible(copied)
 }
 

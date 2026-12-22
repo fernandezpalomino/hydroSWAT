@@ -270,6 +270,13 @@ calculate_objectives <- function(parameter_values, fn_args) {
   parameter_info$value <- parameter_values
   change_output <- change_multiple_parameters(parameter_info, subbasins)
 
+  # Restore on the way out, however this function ends. An evaluation that
+  # fails must not leave the project holding the parameters it wrote, or the
+  # next evaluation starts from them.
+  if (!is.null(change_output)) {
+    on.exit(restore_swat_input_files(change_output), add = TRUE)
+  }
+
   # Run SWAT model
   swat_exit_code <- run_swat_exe(swat_exe_path)
 
@@ -316,11 +323,6 @@ calculate_objectives <- function(parameter_values, fn_args) {
     obj_values[i] <- compute_gof(
       obj_setting, observed_data, simulated_results, output_config
     )
-  }
-
-  # Restore original files from "Backup"
-  if (!is.null(change_output)) {
-    restore_swat_input_files(change_output)
   }
 
   return(obj_values)

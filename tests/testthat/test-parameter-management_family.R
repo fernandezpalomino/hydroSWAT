@@ -186,3 +186,63 @@ test_that("Parameter management workflow works as expected", {
   expect_equal(do.call(rbind, splits), sample)
 
 })
+
+test_that("change_parameter('.pcp') scales only the target subbasin's column", {
+
+  skip_on_cran()
+
+  # ---------------------------------------------------------------------------
+  # Setup: a fresh copy of the example project
+  # ---------------------------------------------------------------------------
+  tmpdir <- file.path(tempdir(), "pcp-column-order")
+  get_swat_example(tmpdir, overwrite = TRUE)
+  old_wd <- getwd()
+  setwd(file.path(tmpdir, "TxtInOut"))
+  on.exit(setwd(old_wd), add = TRUE)
+
+  # In the example every station's position equals its subbasin number, which
+  # hides a mix-up between the two. Swap the names of stations 2 and 3 in the
+  # header, and point subbasins 2 and 3 at their new positions (IRGAGE), so
+  # that subbasin 2 is read from position 3 and subbasin 3 from position 2.
+  pcp_file <- "pcp1.pcp"
+  l <- readLines(pcp_file)
+  l[1] <- sub("pcp_00002,pcp_00003", "pcp_00003,pcp_00002", l[1], fixed = TRUE)
+  writeLines(l, pcp_file)
+
+  set_irgage <- function(sub_file, gage) {
+    s <- readLines(sub_file)
+    substr(s[7], 1, 16) <- sprintf("%16d", gage)
+    writeLines(s, sub_file)
+  }
+  set_irgage("000020000.sub", 3L)
+  set_irgage("000030000.sub", 2L)
+
+  before <- read_pcp(pcp_file)
+  g <- before$gauges
+  expect_true(any(g$Subbasin != g$ID_swat))
+
+  # ---------------------------------------------------------------------------
+  # Scale precipitation of subbasin 2 by 1.5
+  # ---------------------------------------------------------------------------
+  change_parameter(
+    subbasins = 2,
+    component = ".pcp",
+    parameter = "pcp",
+    value     = 0.5,
+    method    = "r"
+  )
+
+  after <- read_pcp(pcp_file)
+
+  # Columns of read_pcp()$pcp are named by station, so the comparison does not
+  # depend on positions.
+  target <- "pcp_00002"
+  others <- setdiff(g$Station, target)
+
+  # The target series is scaled (files store one decimal).
+  expect_true(all(abs(after$pcp[[target]] - before$pcp[[target]] * 1.5) <= 0.05 + 1e-8))
+
+  # No other column changed.
+  expect_equal(after$pcp[others], before$pcp[others])
+
+})

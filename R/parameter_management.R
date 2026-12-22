@@ -353,7 +353,9 @@ change_parameter <- function(subbasins = NULL, component, parameter, value, meth
       stop("method must be 'r' for '.pcp' ")
     }
 
-    colnames(pcp_data) <- as.character(read_pcp_out$gauges$ID_swat)
+    # Name the columns the way pcp2swat() reads them: by subbasin, not by
+    # position in the file. Both derive it from the station name the same way.
+    colnames(pcp_data) <- as.character(read_pcp_out$gauges$Subbasin)
     pcp_data <- dplyr::bind_cols(pcp_date, pcp_data) %>%
       as.data.frame()
 
@@ -1320,7 +1322,8 @@ split_swat_parameters <- function(cores, parameter_sample) {
   for (i in 1:cores) {
     rows_for_core <- base_rows_per_core + ifelse(i <= extra_rows, 1, 0)
     end_row <- start_row + rows_for_core - 1
-    param_splits[[i]] <- parameter_sample[start_row:end_row, ]
+    # drop = FALSE: a core that receives a single row must still get a matrix.
+    param_splits[[i]] <- parameter_sample[start_row:end_row, , drop = FALSE]
     start_row <- end_row + 1
   }
   return(param_splits)
