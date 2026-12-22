@@ -152,7 +152,7 @@ gof_metrics(obs, sim, all_metrics = TRUE)
 #>  5 KGE      0.774
 #>  6 KGElf    0.833
 #>  7 KGEnp    0.815
-#>  8 KGEkm    0.802
+#>  8 KGEkm    0.806
 #>  9 RMSE    13.9  
 #> 10 TRMSE    0.731
 #> # ℹ 12 more rows

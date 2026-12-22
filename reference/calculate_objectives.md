@@ -61,6 +61,7 @@ Numeric vector of objective values (one per objective in `objectives`).
 
 Example objectives (daily, reach 3, 2011-2013):
 
+
     objectives <- list(
       list(
         element          = "rch",
@@ -87,6 +88,7 @@ spatial unit, and variable. Each terminal element is a tibble with
 columns `Date`, `value`, `target_id`.
 
 Example structure (daily, reach 3):
+
 
     observed_data <- list(
       daily = list(
@@ -122,6 +124,7 @@ as appropriate.
 
 Example (daily reach output; with a 1-year warm-up, outputs begin on
 2011-01-01):
+
 
     output_config <- list(
       rch = list(

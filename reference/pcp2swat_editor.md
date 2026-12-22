@@ -84,9 +84,17 @@ grid <- terra::rast(pr_nc)
 pcp2swat_editor(grid, subs1, "2010-01-01", output_dir = tempdir())
 #> Estimating areal mean precipitation for each subbasin...
 #> Data period is from: 2010-01-01 to 2010-01-07
-#>   |                                                                              |                                                                      |   0%  |                                                                              |=======================                                               |  33%  |                                                                              |===============================================                       |  67%  |                                                                              |======================================================================| 100%
+#> 
+  |                                                                            
+  |                                                                      |   0%
+  |                                                                            
+  |=======================                                               |  33%
+  |                                                                            
+  |===============================================                       |  67%
+  |                                                                            
+  |======================================================================| 100%
 #> Writing SWAT precipitation input files...
-#> Output files written to: /tmp/RtmpqY7Pkt/pcp_swat
+#> Output files written to: /tmp/RtmpNAiNTx/pcp_swat
 # }
 
 if (FALSE) { # \dontrun{

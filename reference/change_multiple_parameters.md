@@ -53,7 +53,7 @@ library(tibble)
 
 tmpdir <- tempdir()
 get_swat_example(tmpdir)
-#> SWAT TxtInOut files written to: /tmp/RtmpqY7Pkt/TxtInOut
+#> SWAT TxtInOut files written to: /tmp/RtmpNAiNTx/TxtInOut
 setwd(file.path(tmpdir, "TxtInOut"))
 
 # Define multiple parameter changes

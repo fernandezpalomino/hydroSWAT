@@ -50,7 +50,7 @@ Other Preprocessing tools:
 # Prepare example SWAT TxtInOut and NetCDF inputs
 tmpdir <- tempdir()
 txtinout <- get_swat_example(tmpdir)
-#> SWAT TxtInOut files written to: /tmp/RtmpqY7Pkt/TxtInOut
+#> SWAT TxtInOut files written to: /tmp/RtmpNAiNTx/TxtInOut
 pcp_files <- list.files(file.path(txtinout), pattern = "^pcp.*\\.pcp$", full.names = TRUE)
 
 pr_nc <- system.file("extdata", "pr.nc", package = "hydroSWAT")
@@ -62,12 +62,20 @@ data(subs1, package = "hydroSWAT")
 # Compute areal means
 pr_data <- areal_mean(pr_grid, subs1, "2010-01-01", time_step = "day")
 #> Data period is from: 2010-01-01 to 2010-01-07
-#>   |                                                                              |                                                                      |   0%  |                                                                              |=======================                                               |  33%  |                                                                              |===============================================                       |  67%  |                                                                              |======================================================================| 100%
+#> 
+  |                                                                            
+  |                                                                      |   0%
+  |                                                                            
+  |=======================                                               |  33%
+  |                                                                            
+  |===============================================                       |  67%
+  |                                                                            
+  |======================================================================| 100%
 
 # Update pcp*.pcp files
 outdir <- file.path(tmpdir, "updated_pcp")
 dir.create(outdir)
 pcp2swat(pr_data, pcp_files, output_dir = outdir)
-#> pcp*.pcp files were written into: /tmp/RtmpqY7Pkt/updated_pcp
+#> pcp*.pcp files were written into: /tmp/RtmpNAiNTx/updated_pcp
 # }
 ```

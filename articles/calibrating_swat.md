@@ -1,6 +1,7 @@
 # Calibrating SWAT with hydroSWAT: A complete workflow
 
 ``` r
+
 # Load required packages
 library(hydroSWAT)
 library(sf)
@@ -44,6 +45,7 @@ spatial inputs and observed streamflow data.
 > be performed.
 
 ``` r
+
 # Define working directory for the example
 wd <- tempdir()
 
@@ -67,6 +69,7 @@ Initialize a new calibration project by copying the input files to a
 working directory and setting it as the current workspace.
 
 ``` r
+
 create_calibration_project(
   swat_TxtInOut = swat_project,
   destination_dir = wd,
@@ -81,6 +84,7 @@ Define the simulation period, time step, and which output variables to
 print in SWAT model runs.
 
 ``` r
+
 setup_swat_out <- setup_swat(
   sim_start_date = "2010-01-01",
   sim_end_date = "2013-12-31",
@@ -99,6 +103,7 @@ Define the objective functions, target variables, and time periods used
 to evaluate model performance during calibration.
 
 ``` r
+
 # Define the objective functions, target variables, and evaluation periods
 objectives <- list(
   list(
@@ -155,6 +160,7 @@ calibration method (e.g., absolute value or relative change), acceptable
 ranges, and target model components.
 
 ``` r
+
 parameter_info <- tibble(
   component = c(
     ".gw", ".gw", ".gw", ".gw",
@@ -188,6 +194,7 @@ cores, 2.50 GHz, 64 GB RAM), this configuration required approximately 2
 minutes.
 
 ``` r
+
 # Arguments for objective function evaluation
 fn_args <- list(
   parameter_info = parameter_info,
@@ -225,6 +232,7 @@ Extract the best compromise solution from the Pareto front and visualize
 the performance trade-offs across objectives.
 
 ``` r
+
 best_solution <- best_compromise_solution(calibration_result$objectives)
 best_parameters <- calibration_result$parameters[best_solution$index, ]
 parameter_info$value <- best_parameters
@@ -262,6 +270,7 @@ Run the SWAT model once using the best-performing parameter set obtained
 from the multi-objective calibration.
 
 ``` r
+
 setup_swat_out <- setup_swat(
   sim_start_date = "2010-01-01",
   sim_end_date = "2015-12-31",
@@ -300,6 +309,7 @@ with diagnostic plots, such as hydrographs, flow duration curves, and
 seasonal cycles, for comprehensive model evaluation.
 
 ``` r
+
 evaluation_results <- evaluate_swat(
   rch_output = sim_best$rch,
   observed_data = observed_data$daily$rch$FLOW_OUTcms,
@@ -329,6 +339,7 @@ Read and summarize hydrological outputs at the Hydrological Response
 Unit (HRU) level. Results are aggregated to basin and land use types.
 
 ``` r
+
 # Read and summarize HRU-level outputs
 hru_daily_data <- output_hru(
   file = "output.hru",
@@ -349,6 +360,7 @@ Summarize outputs at the subbasin level and join results with spatial
 data to create maps of annual averages.
 
 ``` r
+
 # Read and summarize subbasin-level outputs
 subs_daily_data <- output_sub(
   file = "output.sub",
@@ -382,6 +394,7 @@ Summarize mean annual discharge per river segment and display the
 results on a map using the river network shapefile.
 
 ``` r
+
 # Read and summarize reach-level (river) outputs
 riv_daily_data <- output_rch(
   file = "output.rch",

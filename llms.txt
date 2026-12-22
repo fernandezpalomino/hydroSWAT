@@ -27,6 +27,7 @@
 To install the development version of **hydroSWAT** from GitHub:
 
 ``` r
+
 # Install 'remotes' if not already installed
 install.packages("remotes")
 
@@ -63,6 +64,7 @@ calibration and workflows for the SWAT model in R*. Zenodo.
 You can also obtain the citation directly from R:
 
 ``` r
+
 citation("hydroSWAT")
 ```
 
